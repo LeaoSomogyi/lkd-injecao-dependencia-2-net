@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!-- TargetFramework (net10.0), Nullable e ImplicitUsings vêm do Directory.Build.props. -->
+  <PropertyGroup>
+    <RootNamespace>Lkd.InjecaoDependencia.Api</RootNamespace>
+    <AssemblyName>Lkd.InjecaoDependencia.Api</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Sem Version: a versão vem do Directory.Packages.props (CPM). -->
+    <PackageReference Include="MongoDB.Driver" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+    <PackageReference Include="Swashbuckle.AspNetCore.SwaggerUI" />
+  </ItemGroup>
+
+</Project>
