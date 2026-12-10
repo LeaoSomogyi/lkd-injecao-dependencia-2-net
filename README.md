@@ -498,7 +498,26 @@ composes. O `textSummary` vem do jslib do k6, então o container precisa de inte
 
 ### Resultados
 
-_(preenchido após a validação local)_
+Medido em 10/12/2026 num Apple M5 (10 núcleos, 16 GB), macOS 27.2.1, Docker 29.9.3 (VM com ~8 GB), ASP.NET Core 10.0.16, MongoDB 8.3.17, k6 2.4.0, notebook na tomada.
+
+**Rodada fria e rodada quente** (uma medição de cada, no mesmo container, banco zerado antes da fria; latências em ms; `req/s` é por endpoint):
+
+| Cenário | Endpoint | avg | p50 | p95 | p99 | req/s |
+|---|---|---|---|---|---|---|
+| Frio | `GET /api/products/{id}` | 1,25 | 0,87 | 2,60 | 6,99 | 14.589 |
+| Frio | `GET /api/products/{id}/price` | 1,23 | 0,88 | 2,59 | 6,64 | 14.589 |
+| Frio | `GET /api/di/lifetimes` | 0,84 | 0,60 | 1,82 | 3,18 | 14.589 |
+| Quente | `GET /api/products/{id}` | 1,05 | 0,87 | 1,75 | 3,76 | 17.132 |
+| Quente | `GET /api/products/{id}/price` | 1,05 | 0,87 | 1,76 | 3,34 | 17.132 |
+| Quente | `GET /api/di/lifetimes` | 0,73 | 0,60 | 1,36 | 2,28 | 17.132 |
+
+**Número usado no [artigo da série](https://github.com/LeaoSomogyi/lkd-java-vs-net-posts/tree/main/posts/02-injecao-dependencia)** (carga inteira, os 3 endpoints juntos): mediana das rodadas 2 a 5 (a 1ª é warmup e foi descartada), com o banco zerado entre rodadas, medida em 07/12/2026.
+
+| req/s | p50 | p95 | p99 | req/s (mín–máx) | p99 (mín–máx) |
+|---|---|---|---|---|---|
+| 45.546 | 0,78 ms | 2,01 ms | 5,08 ms | 44.975–46.038 | 4,23–5,54 ms |
+
+> Nesta medição, a carga inteira fez 43.768 req/s na rodada fria e 51.397 req/s na quente. O número do artigo fica mais perto da rodada **fria**.
 
 ## 9. Estrutura de pastas
 
